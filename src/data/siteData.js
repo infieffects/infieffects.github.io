@@ -5,6 +5,7 @@ export const NAV_MODULES = [
   { id: 'sustainability', label: '环保与可持续' },
   { id: 'research', label: '研究院' },
   { id: 'newsroom', label: '新闻室' },
+  { id: 'about', label: '关于我们' },
   { id: 'careers', label: '加入我们' },
 ];
 
@@ -553,6 +554,191 @@ export const CAREERS = [
       '大气科学、海洋学、遥感科学或机器学习相关领域博士及以上学历。',
       '在物理引导神经网络（PINN）或时空序列预测方向有代表性发表成果。',
       '乐于参与开源科学社区与跨国环保机构的联合研究项目。',
+    ],
+  },
+];
+
+export const ABOUT_FACTS = [
+  { label: '公司创立年份', value: '2021', sub: '深耕高效智能与绿色基础设施' },
+  { label: '全球研发与办公中心', value: '6 座城市', sub: '横跨亚太、北美与欧洲核心创新区' },
+  { label: '研发与工程团队占比', value: '78%', sub: '涵盖算法、能源、热力学与气候科学' },
+  { label: '独立伦理顾问委员会', value: '11 位学者', sub: '100% 外部独立席位与公开评议机制' },
+];
+
+export const COMPANY_MILESTONES = [
+  {
+    year: '2021.04',
+    stage: '创立起步',
+    title: '无限效应正式成立，确立“算法能效 + 绿电底座”双轨战略',
+    desc: '在上海与旧金山同步设立初始研发团队，提出人工智能的长期规模化必须与低能耗架构及可再生能源同步演进的技术路线。',
+  },
+  {
+    year: '2022.09',
+    stage: '架构突破',
+    title: '发布首代稀疏基础模型 IE-Atlas 1 与相变液冷原型机柜',
+    desc: '验证了动态稀疏路由在大参数量推理中的显著降耗能力，并完成首套无氟闭环浸没液冷样机测试，实验 PUE 首次降至 1.12 以下。',
+  },
+  {
+    year: '2023.11',
+    stage: '绿算落地',
+    title: '冰岛雷克雅内斯地热计算中心投运，打通社区余热供暖闭环',
+    desc: '首座 100% 由地热与水电直供的大型算力枢纽正式启用，与北欧当地市政热力网达成余热并网示范合作，将服务器废热转化为冬季清洁热源。',
+  },
+  {
+    year: '2024.08',
+    stage: '微网与气候科学',
+    title: '内华达光热熔盐微网园区一期并网，开源 IE-Earth 气候模型',
+    desc: '通过配套 16 小时熔盐储热实现高比例全天候绿电供给；同年成立地球科学实验室，向全球气象与防灾机构免费开放高分辨率气候仿真工具。',
+  },
+  {
+    year: '2025.10',
+    stage: '全球互联',
+    title: '推出 IE-Mesh 骨干协同网络，新加坡热带液冷中心获铂金认证',
+    desc: '在高温高湿热带气候下实现全年 PUE 1.08 稳定运行，全球运营园区同步通过 ISO 14001 环境管理与 ISO 50001 能源管理双体系认证。',
+  },
+  {
+    year: '2026.12',
+    stage: '透明治理与零碳里程碑',
+    title: '达成运营碳中和与零淡水冷却，设立独立安全与环境伦理委员会',
+    desc: '自建园区实现 WUE 0.00 L/kWh 零淡水蒸发消耗与 100% 小时级绿电匹配；正式组建外部独立顾问委员会，并启动 2.4 亿小时普惠科研算力捐赠计划。',
+  },
+];
+
+export const GLOBAL_OFFICES = [
+  {
+    id: 'shanghai',
+    city: '上海',
+    region: '亚太区',
+    role: '亚太研发与算法中心',
+    address: '中国上海市浦东新区张江科学城核心创新园',
+    timezone: 'UTC+8',
+    focus: '基础模型架构研发、稀疏推理编译优化、开源社区协作与亚太科研合作',
+  },
+  {
+    id: 'san-francisco',
+    city: '旧金山',
+    region: '北美区',
+    role: '北美总部与系统工程中心',
+    address: 'Mission Bay Innovation Corridor, San Francisco, CA',
+    timezone: 'UTC-8',
+    focus: '全球基础设施战略、IE-Mesh 光互联协议、微网电力调度与企业级平台安全',
+  },
+  {
+    id: 'singapore',
+    city: '新加坡',
+    region: '亚太区',
+    role: '亚太运营与热带液冷示范中心',
+    address: 'Jurong Innovation District, Singapore',
+    timezone: 'UTC+8',
+    focus: '亚太企业交付、热带高湿环境浸没液冷工程研发与区域 ESG 合规审计',
+  },
+  {
+    id: 'reykjavik',
+    city: '雷克雅未克',
+    region: '欧洲区',
+    role: '北欧热力学与地热算力实验室',
+    address: 'Reykjanes Clean Tech Park, Iceland',
+    timezone: 'UTC+0',
+    focus: '相变液冷工质与热交换研发、市政供暖余热并网工程及北欧集群运维',
+  },
+  {
+    id: 'london',
+    city: '伦敦',
+    region: '欧洲区',
+    role: '地球科学与 AI 气候研究院',
+    address: 'King’s Cross Knowledge Quarter, London, UK',
+    timezone: 'UTC+0',
+    focus: 'IE-Earth 多尺度气候仿真、卫星遥感生态监测与欧洲高校联合基础研究',
+  },
+  {
+    id: 'geneva',
+    city: '日内瓦',
+    region: '欧洲区',
+    role: '国际合规、治理与可持续发展办公室',
+    address: 'Quartier des Nations, Geneva, Switzerland',
+    timezone: 'UTC+1',
+    focus: '第三方碳核算鉴证对接、独立顾问委员会秘书处协调与气候公益基金运作',
+  },
+];
+
+export const ADVISORY_BOARD = [
+  {
+    name: 'Dr. Henrik Lindholm',
+    role: '委员会主席 · 气候科学与大气物理学家',
+    affiliation: '前北欧地球系统研究所首席研究员、国际极地气候评估组专家',
+    focus: '负责审阅公司 2030 负碳路径的科学严谨性及 IE-Earth 气候模型公益开放合规性。',
+  },
+  {
+    name: '周文清 教授',
+    role: '委员会副主席 · 人工智能安全与对齐学者',
+    affiliation: '计算伦理与大模型可信评估重点实验室主任、国际 AI 安全评测联盟委员',
+    focus: '主导 IE-Atlas 系列发布前的第三方安全红队复核、偏见检测与高风险能力边界评估。',
+  },
+  {
+    name: 'Dr. Elena Rostova',
+    role: '常任委员 · 能源政策与清洁电网专家',
+    affiliation: '欧洲新能源电力市场高级研究员、跨国微网监管政策独立顾问',
+    focus: '独立核查各算力园区的 24/7 小时级绿电匹配凭证、PPA 长期合约与电网调峰影响。',
+  },
+  {
+    name: 'Prof. Kenji Takahashi',
+    role: '常任委员 · 热力学与水资源治理专家',
+    affiliation: '国际绿色计算标准工作组联合主席、城市余热利用工程学会理事',
+    focus: '复核园区 PUE/WUE 实时计量口径、闭环液冷工质环保安全性及海洋/大气排热阈值。',
+  },
+  {
+    name: 'Dr. Amara Okafor',
+    role: '常任委员 · 数字隐私与跨境合规法学家',
+    affiliation: '国际科技合规与数据保护学会理事、大学数字治理中心客座教授',
+    focus: '监督客户数据零留存承诺、跨境数据合规架构及全球多司法管辖区隐私标准落地。',
+  },
+  {
+    name: 'Dr. Claire Beaumont',
+    role: '常任委员 · 环境经济学与循环供应链专家',
+    affiliation: '全球可持续工业联盟高级顾问、电子废弃物循环利用标准起草人',
+    focus: '审核硬件全生命周期碳足迹（LCA）、退役服务器材料回收率及无冲突矿产供应链尽调。',
+  },
+];
+
+export const COMPLIANCE_PRINCIPLES = [
+  {
+    code: 'PRINCIPLE 01',
+    title: '科学可复现与公开同行评议',
+    summary:
+      '所有核心模型能效声明、气候仿真精度与散热工程指标均建立在可复现实验基础之上，优先通过国际学术期刊、开放基准与第三方测试向公众公开，不作缺乏证据支撑的夸大宣传。',
+    commitments: [
+      '模型发布同步披露标准化的系统卡（System Card）与安全评测报告',
+      '向独立学术研究者提供受控沙盒与可复现能耗评测工具链',
+    ],
+  },
+  {
+    code: 'PRINCIPLE 02',
+    title: '环境与能源数据独立第三方鉴证',
+    summary:
+      '清洁能源覆盖率、范围 1/2/3 温室气体排放、淡水消耗（WUE）及余热回收率等关键 ESG 数据均按季度整理，并交由具备国际资质的独立鉴证机构进行客观复核与全文公开。',
+    commitments: [
+      '严格遵循 GHG Protocol、ISO 14001 与 ISO 50001 国际管理体系',
+      '独立顾问委员会有权随时抽检各园区原始计量仪表与绿电溯源凭证',
+    ],
+  },
+  {
+    code: 'PRINCIPLE 03',
+    title: '客户数据主权与零留存隐私基线',
+    summary:
+      '尊重并保护每一位企业客户、科研机构与个人开发者的数据所有权。通过硬件级隔离与端到端加密，确保业务推理输入与研究成果不被违规留存或用于通用基础模型再训练。',
+    commitments: [
+      '企业与科研 API 默认开启零数据留存（Zero Data Retention）策略',
+      '持续通过 SOC 2 Type II、ISO/IEC 27001 及多地数据隐私合规审计',
+    ],
+  },
+  {
+    code: 'PRINCIPLE 04',
+    title: '独立治理监督与吹哨人保护机制',
+    summary:
+      '完善的内部控制离不开畅通的监督渠道。我们建立直达独立伦理顾问委员会与审计委员会的匿名合规反馈通道，鼓励员工、供应商与社会公众对潜在安全或环保风险提出质询。',
+    commitments: [
+      '对任何善意提出合规、安全或环保关切的个人实行严格保密与零报复保护',
+      '独立委员会每半年公开发布一次评估结论与整改跟踪清单',
     ],
   },
 ];

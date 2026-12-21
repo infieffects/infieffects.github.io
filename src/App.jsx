@@ -17,6 +17,10 @@ import {
   Wind,
   Award,
   Activity,
+  MapPin,
+  Clock,
+  Scale,
+  Users,
 } from 'lucide-react';
 import ManifoldCanvas from './components/ManifoldCanvas.jsx';
 import TelemetryTerminal from './components/TelemetryTerminal.jsx';
@@ -35,6 +39,11 @@ import {
   RESEARCH_PAPERS,
   NEWS_ITEMS,
   CAREERS,
+  ABOUT_FACTS,
+  COMPANY_MILESTONES,
+  GLOBAL_OFFICES,
+  ADVISORY_BOARD,
+  COMPLIANCE_PRINCIPLES,
 } from './data/siteData.js';
 
 const VALID_MODULE_IDS = new Set(NAV_MODULES.map((m) => m.id));
@@ -87,6 +96,7 @@ export default function App() {
   const [activePaper, setActivePaper] = useState(null);
   const [newsTag, setNewsTag] = useState('全部');
   const [activeNews, setActiveNews] = useState(null);
+  const [officeRegion, setOfficeRegion] = useState('全部');
   const [jobDept, setJobDept] = useState('全部');
   const [activeJob, setActiveJob] = useState(null);
   const [appliedJobIds, setAppliedJobIds] = useState({});
@@ -208,6 +218,12 @@ export default function App() {
   const newsTags = ['全部', ...Array.from(new Set(NEWS_ITEMS.map((n) => n.tag)))];
   const filteredNews =
     newsTag === '全部' ? NEWS_ITEMS : NEWS_ITEMS.filter((n) => n.tag === newsTag);
+
+  const officeRegions = ['全部', ...Array.from(new Set(GLOBAL_OFFICES.map((o) => o.region)))];
+  const filteredOffices =
+    officeRegion === '全部'
+      ? GLOBAL_OFFICES
+      : GLOBAL_OFFICES.filter((o) => o.region === officeRegion);
 
   const departments = ['全部', ...Array.from(new Set(CAREERS.map((j) => j.department)))];
   const filteredJobs =
@@ -923,7 +939,216 @@ export default function App() {
           </section>
         )}
 
-        {/* ================= MODULE 7: CAREERS ================= */}
+        {/* ================= MODULE 7: ABOUT US ================= */}
+        {activeModule === 'about' && (
+          <section className="section-block module-page">
+            <div className="container">
+              <div className="module-hero">
+                <span className="section-kicker">ABOUT INFINITE EFFECT</span>
+                <h1>连接通用人工智能与清洁能源的长期基础设施建设者</h1>
+                <p className="module-lead">
+                  无限效应（Infinite Effect Technologies）创立于 2021 年，专注于高能效基础模型算法、全闭环液冷算力架构与可再生能源微网建设。我们致力于以开放的科学研究、负责任的环境实践与透明的公司治理，推动人工智能成为普惠且可持续的全球公共基础设施。
+                </p>
+              </div>
+
+              {/* Company Quick Facts */}
+              <div className="metrics-strip about-facts-strip">
+                {ABOUT_FACTS.map((fact) => (
+                  <div key={fact.label} className="metric-card">
+                    <span className="metric-label">{fact.label}</span>
+                    <div className="metric-value">{fact.value}</div>
+                    <p className="metric-sub">{fact.sub}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* 1. Company History & Milestones */}
+              <div className="about-section">
+                <div className="section-head">
+                  <div>
+                    <span className="section-kicker">COMPANY HISTORY</span>
+                    <h2>公司发展历程</h2>
+                  </div>
+                  <p className="section-desc">
+                    从最初的稀疏算法与液冷热力学实验室，到横跨多洲的 100% 绿电算力网络，每一步演进都围绕“更高能效”与“更低生态足迹”展开。
+                  </p>
+                </div>
+
+                <div className="timeline-list">
+                  {COMPANY_MILESTONES.map((item) => (
+                    <article key={item.year} className="timeline-item">
+                      <div className="timeline-year-col">
+                        <span className="timeline-year">{item.year}</span>
+                        <span className="timeline-stage">{item.stage}</span>
+                      </div>
+                      <div className="timeline-body">
+                        <h3>{item.title}</h3>
+                        <p>{item.desc}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+
+              {/* 2. Global Offices */}
+              <div className="about-section">
+                <div className="section-head">
+                  <div>
+                    <span className="section-kicker">GLOBAL PRESENCE</span>
+                    <h2>全球办公地点与研发中心</h2>
+                  </div>
+                  <p className="section-desc">
+                    我们在亚太、北美与欧洲设立六大核心研发、工程及国际治理中心，实现跨时区协作与贴近本地清洁能源枢纽的深度运维。
+                  </p>
+                </div>
+
+                <div className="dept-filter">
+                  {officeRegions.map((reg) => (
+                    <button
+                      key={reg}
+                      className={`dept-chip ${officeRegion === reg ? 'active' : ''}`}
+                      onClick={() => setOfficeRegion(reg)}
+                    >
+                      {reg}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="offices-grid">
+                  {filteredOffices.map((office) => (
+                    <article key={office.id} className="office-card">
+                      <div className="office-top">
+                        <span className="pill-badge">{office.region}</span>
+                        <span className="office-tz">
+                          <Clock size={12} /> {office.timezone}
+                        </span>
+                      </div>
+                      <h3>{office.city}</h3>
+                      <div className="office-role">{office.role}</div>
+                      <p className="office-address">
+                        <MapPin size={13} /> {office.address}
+                      </p>
+                      <p className="office-focus">{office.focus}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+
+              {/* 3. Independent Ethics & Safety Advisory Board */}
+              <div className="about-section">
+                <div className="section-head">
+                  <div>
+                    <span className="section-kicker eco-kicker">
+                      <Users size={13} /> INDEPENDENT GOVERNANCE
+                    </span>
+                    <h2>独立 AI 安全与环境伦理顾问委员会</h2>
+                  </div>
+                  <p className="section-desc">
+                    委员会由 11 位与公司无商业利益关联的外部独立学者与政策专家组成（以下展示常任主席团及六大专业方向牵头委员），每半年独立发布安全评测与环境数据公开评议报告。
+                  </p>
+                </div>
+
+                <div className="board-grid">
+                  {ADVISORY_BOARD.map((member) => (
+                    <article key={member.name} className="board-card">
+                      <div className="board-head">
+                        <div className="board-avatar" aria-hidden="true">
+                          {member.name.slice(0, 1)}
+                        </div>
+                        <div>
+                          <h3>{member.name}</h3>
+                          <span className="board-role">{member.role}</span>
+                        </div>
+                      </div>
+                      <div className="board-affiliation">{member.affiliation}</div>
+                      <p className="board-focus">{member.focus}</p>
+                    </article>
+                  ))}
+                </div>
+
+                <div className="board-charter-bar">
+                  <div>
+                    <ShieldCheck size={16} />
+                    <span>
+                      <strong>独立质询授权：</strong>
+                      委员会成员可直接调阅原始安全红队报告、第三方碳核算底稿及园区水电计量记录，并向公众独立发布评议意见。
+                    </span>
+                  </div>
+                  <button
+                    className="btn-secondary"
+                    onClick={() => setEsgReportOpen(true)}
+                  >
+                    查看 2026 年度鉴证摘要
+                  </button>
+                </div>
+              </div>
+
+              {/* 4. Compliance & Transparency Principles */}
+              <div className="about-section about-section-last">
+                <div className="section-head">
+                  <div>
+                    <span className="section-kicker">
+                      <Scale size={13} /> COMPLIANCE &amp; TRANSPARENCY
+                    </span>
+                    <h2>合规与透明原则</h2>
+                  </div>
+                  <p className="section-desc">
+                    信任源于长期一致的制度约束与可验证的透明公开。以下四项原则构成无限效应全球研发、基础设施运营与客户服务的刚性底线。
+                  </p>
+                </div>
+
+                <div className="esg-pillars-grid">
+                  {COMPLIANCE_PRINCIPLES.map((item) => (
+                    <article key={item.code} className="esg-pillar-card">
+                      <span className="mono-kicker">{item.code}</span>
+                      <h3>{item.title}</h3>
+                      <p className="esg-pillar-summary">{item.summary}</p>
+                      <ul className="spec-list">
+                        {item.commitments.map((c) => (
+                          <li key={c}>
+                            <CheckCircle2 size={14} />
+                            <span>{c}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+
+                <div className="about-cta-band">
+                  <div>
+                    <h3>进一步查阅公开报告与同行评议成果</h3>
+                    <p>
+                      欢迎开发者、学术机构与社会公众随时审阅我们的 ESG 年度数据、开源论文或实时服务状态。
+                    </p>
+                  </div>
+                  <div className="about-cta-actions">
+                    <button
+                      className="btn-eco"
+                      onClick={() => navigateModule('sustainability')}
+                    >
+                      环保与 ESG 专题 <ArrowUpRight size={15} />
+                    </button>
+                    <button
+                      className="btn-secondary"
+                      onClick={() => navigateModule('research')}
+                    >
+                      浏览研究院论文
+                    </button>
+                    <button
+                      className="btn-secondary"
+                      onClick={() => navigateModule('careers')}
+                    >
+                      查看开放职位
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ================= MODULE 8: CAREERS ================= */}
         {activeModule === 'careers' && (
           <section className="section-block module-page">
             <div className="container">
@@ -1025,6 +1250,9 @@ export default function App() {
             </div>
             <div>
               <h4>公司信息</h4>
+              <button className="footer-link-btn" onClick={() => navigateModule('about')}>
+                关于我们与治理
+              </button>
               <button className="footer-link-btn" onClick={() => navigateModule('newsroom')}>
                 新闻室与公告
               </button>
