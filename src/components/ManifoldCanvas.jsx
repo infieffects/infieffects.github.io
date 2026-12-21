@@ -39,17 +39,14 @@ export default function ManifoldCanvas({ mode = 'surface' }) {
     window.addEventListener('mouseleave', onLeave);
 
     const draw = () => {
-      tick += 0.012;
+      tick += 0.011;
       ctx.clearRect(0, 0, width, height);
 
       const isTransit = mode === 'transit';
-      const cols = Math.max(10, Math.floor(width / 82));
-      const rows = Math.max(6, Math.floor(height / 72));
+      const cols = Math.max(10, Math.floor(width / 84));
+      const rows = Math.max(6, Math.floor(height / 74));
       const spacingX = width / Math.max(1, cols - 1);
       const spacingY = height / Math.max(1, rows - 1);
-
-      // Extremely subtle occasional phase tear in surface mode (1-2 frames every ~10 seconds)
-      const phaseGlitch = !isTransit && Math.sin(tick * 0.7) > 0.996;
 
       const points = [];
       for (let r = 0; r < rows; r++) {
@@ -58,24 +55,19 @@ export default function ManifoldCanvas({ mode = 'surface' }) {
           let x = c * spacingX;
           let y = r * spacingY;
           const wave =
-            Math.sin(c * 0.45 + tick * (isTransit ? 1.8 : 0.85)) *
-              Math.cos(r * 0.45 + tick * (isTransit ? 1.2 : 0.6)) *
-              (isTransit ? 14 : 9);
+            Math.sin(c * 0.42 + tick * (isTransit ? 1.8 : 0.72)) *
+              Math.cos(r * 0.42 + tick * (isTransit ? 1.2 : 0.52)) *
+              (isTransit ? 14 : 7.5);
           y += wave;
 
           const dx = mouse.x - x;
           const dy = mouse.y - y;
           const dist = Math.hypot(dx, dy);
-          const radius = isTransit ? 220 : 170;
+          const radius = isTransit ? 220 : 160;
           if (dist < radius && dist > 0.1) {
-            const force = (1 - dist / radius) * (isTransit ? 28 : 16);
-            // Subtle spatial folding pull toward pointer
-            x += (dx / dist) * force * 0.55;
-            y += (dy / dist) * force * 0.55;
-          }
-
-          if (phaseGlitch && r === Math.floor(rows / 2)) {
-            x += 12;
+            const force = (1 - dist / radius) * (isTransit ? 28 : 12);
+            x += (dx / dist) * force * 0.5;
+            y += (dy / dist) * force * 0.5;
           }
 
           rowPts.push({ x, y });
@@ -93,9 +85,7 @@ export default function ManifoldCanvas({ mode = 'surface' }) {
         }
         ctx.strokeStyle = isTransit
           ? 'rgba(56, 189, 248, 0.16)'
-          : phaseGlitch
-          ? 'rgba(14, 165, 233, 0.28)'
-          : 'rgba(15, 23, 42, 0.065)';
+          : 'rgba(15, 23, 42, 0.055)';
         ctx.stroke();
       }
 
@@ -108,24 +98,23 @@ export default function ManifoldCanvas({ mode = 'surface' }) {
         }
         ctx.strokeStyle = isTransit
           ? 'rgba(244, 63, 94, 0.11)'
-          : 'rgba(15, 23, 42, 0.045)';
+          : 'rgba(15, 23, 42, 0.04)';
         ctx.stroke();
       }
 
-      // Draw focal manifold ring on the right side
       const cx = width * (isTransit ? 0.5 : 0.78);
       const cy = height * (isTransit ? 0.36 : 0.48);
-      const baseR = Math.min(width, height) * (isTransit ? 0.24 : 0.27);
+      const baseR = Math.min(width, height) * (isTransit ? 0.24 : 0.26);
       for (let i = 0; i < 3; i++) {
         ctx.beginPath();
-        const rx = baseR * (0.72 + i * 0.18);
-        const ry = rx * (0.48 + Math.sin(tick * 0.5 + i) * 0.08);
+        const rx = baseR * (0.74 + i * 0.17);
+        const ry = rx * (0.5 + Math.sin(tick * 0.45 + i) * 0.06);
         ctx.ellipse(
           cx,
           cy,
           rx,
           ry,
-          tick * (i % 2 === 0 ? 0.18 : -0.14) + i * 0.8,
+          tick * (i % 2 === 0 ? 0.14 : -0.11) + i * 0.8,
           0,
           Math.PI * 2
         );
@@ -133,23 +122,20 @@ export default function ManifoldCanvas({ mode = 'surface' }) {
           ? i === 2
             ? 'rgba(244, 63, 94, 0.35)'
             : 'rgba(56, 189, 248, 0.28)'
-          : phaseGlitch
-          ? 'rgba(14, 165, 233, 0.38)'
-          : 'rgba(15, 23, 42, 0.11)';
+          : 'rgba(15, 23, 42, 0.095)';
         ctx.lineWidth = isTransit ? 1.3 : 1;
         ctx.stroke();
       }
 
-      // Siphon pulse nodes
       for (let r = 1; r < rows - 1; r += 2) {
         for (let c = 1; c < cols - 1; c += 3) {
           const p = points[r][c];
-          const pulse = (Math.sin(tick * 2.2 + r + c) + 1) * 0.5;
+          const pulse = (Math.sin(tick * 2.0 + r + c) + 1) * 0.5;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, isTransit ? 1.8 + pulse : 1.3, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, isTransit ? 1.8 + pulse : 1.25, 0, Math.PI * 2);
           ctx.fillStyle = isTransit
             ? `rgba(56, 189, 248, ${0.25 + pulse * 0.55})`
-            : `rgba(15, 23, 42, ${0.08 + pulse * 0.12})`;
+            : `rgba(15, 23, 42, ${0.07 + pulse * 0.09})`;
           ctx.fill();
         }
       }

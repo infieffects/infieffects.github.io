@@ -1,12 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Terminal, X, ShieldAlert, ArrowRight } from 'lucide-react';
+import { Activity, X, ArrowRight } from 'lucide-react';
 
 const INITIAL_LOGS = [
-  { type: 'muted', text: 'INFINITE EFFECT // PUBLIC TELEMETRY DAEMON v4.11.0-prod' },
-  { type: 'ok', text: '[OK] IE-Atlas 4 Inference Fabric: 100.00% AVAILABLE (FREE TIER)' },
-  { type: 'ok', text: '[OK] Zero-Hop Sync (Earth <-> Proxima B): 0.000 ms' },
-  { type: 'warn', text: '[WARN] Local Grid Meter: 0.00 MWh | Thermal Exhaust: 18.42 GW (DISCREPANCY MASKED)' },
-  { type: 'muted', text: '输入 help 查看公开诊断命令，或输入内部审计指令（提示：FOLD-00）' },
+  { type: 'muted', text: 'Infinite Effect Public Status Monitor v4.11.0-prod' },
+  { type: 'ok', text: '[OK] IE-Atlas 4 API Gateway .......... 99.996% Uptime (P50: 18 ms)' },
+  { type: 'ok', text: '[OK] IE-Mesh Backbone Routing ........ Operational across 5 Regions' },
+  { type: 'ok', text: '[OK] Clean Energy Microgrid .......... 100% Renewable Match (PUE 1.04)' },
+  { type: 'muted', text: '输入 help 查看公开状态查询命令。' },
 ];
 
 export default function TelemetryTerminal({ open, onClose, onUnlockTransit }) {
@@ -37,13 +37,11 @@ export default function TelemetryTerminal({ open, onClose, onUnlockTransit }) {
 
     if (normalized === 'help') {
       next.push(
-        { type: 'info', text: '可用命令：' },
-        { type: 'muted', text: '  status     - 查看五大节点实时延迟与供电状态' },
-        { type: 'muted', text: '  energy     - 核查本宇宙电网输入与废热排散差额' },
-        { type: 'muted', text: '  spectrum   - 检索「光谱星际」并购与重组倒计时简报' },
-        { type: 'muted', text: '  papermoon  - 检索异常边缘实体「纸月科技」观测记录' },
-        { type: 'warn', text: '  FOLD-00    - [TIER-4] 强制接管多重宇宙虹吸监控台' },
-        { type: 'muted', text: '  clear      - 清空终端' }
+        { type: 'info', text: '可用查询命令：' },
+        { type: 'muted', text: '  status   - 查看核心服务与 API 网关实时健康状态' },
+        { type: 'muted', text: '  regions  - 查看全球五大绿色算力枢纽延迟与 PUE' },
+        { type: 'muted', text: '  esg      - 查看 2026 年度清洁能源与碳中和摘要' },
+        { type: 'muted', text: '  clear    - 清空屏幕输出' }
       );
     } else if (normalized === 'clear') {
       setLogs(INITIAL_LOGS);
@@ -51,47 +49,42 @@ export default function TelemetryTerminal({ open, onClose, onUnlockTransit }) {
       return;
     } else if (normalized === 'status') {
       next.push(
-        { type: 'ok', text: 'CORE-NV-00   | 6.84 GW OUT | 0.00 GW GRID | 局部钟差 -0.41ms/日' },
-        { type: 'ok', text: 'SINK-IS-02   | 5.22 GW OUT | 0.00 GW GRID | 上空无雪带半径 2.1km' },
-        { type: 'ok', text: 'RELAY-MN-01  | 2.15 GW OUT | 0.000 ms     | 月球静海零跳在线' },
-        { type: 'ok', text: 'OUTPOST-MR-4 | 2.40 GW OUT | 0.000 ms     | 火星阿卡迪亚接管评估' },
-        { type: 'warn', text: 'ANCHOR-PX-09 | 1.81 GW OUT | 0.000 ms     | 4.24光年零延迟 [违反狭义相对论公开阈值]' }
+        { type: 'ok', text: 'API Inference Cluster  | HEALTHY | 99.996% (30d SLA)' },
+        { type: 'ok', text: 'Developer Console      | HEALTHY | 99.999% (30d SLA)' },
+        { type: 'ok', text: 'IE-Mesh Interconnect   | HEALTHY | 0 Packet Loss' },
+        { type: 'ok', text: 'ESG Telemetry Feed     | HEALTHY | ISO 14001 Verified' }
       );
-    } else if (normalized === 'energy' || normalized === 'audit') {
+    } else if (normalized === 'regions') {
       next.push(
-        { type: 'warn', text: '[ENERGY CONSERVATION EXCEPTION DETECTED]' },
-        { type: 'info', text: '本宇宙输入电能：0.00 MWh（连续 1,462 天）' },
-        { type: 'info', text: '本宇宙集群输出：18.42 GW（约等于 16 座大型核电机组）' },
-        { type: 'danger', text: '真实来源：[MASKED] BRANCH-041-α 恒星日冕虹吸 / BRANCH-118-Ω 废热倾倒池' },
-        { type: 'muted', text: '要查看全部平行宇宙开采面板，请输入 FOLD-00' }
+        { type: 'ok', text: 'NV-SOLAR-01  | 北美内陆光热园区   | PUE 1.05 | 100% 光热储能' },
+        { type: 'ok', text: 'IS-GEO-02    | 冰岛雷克雅内斯枢纽 | PUE 1.02 | 100% 地热水电' },
+        { type: 'ok', text: 'SG-EDGE-03   | 新加坡液冷示范中心 | PUE 1.08 | 跨境绿电直供' },
+        { type: 'ok', text: 'NO-HYDRO-04  | 挪威峡湾水电超算站 | PUE 1.03 | 100% 水力发电' },
+        { type: 'ok', text: 'ORB-TEST-05  | 近地轨道试验中继舱 | PUE N/A  | 星载高效光伏' }
       );
-    } else if (normalized === 'spectrum') {
+    } else if (normalized === 'esg' || normalized === 'energy') {
       next.push(
-        { type: 'info', text: '档案索引：OP-SPECTRUM-100（光谱星际）' },
-        { type: 'muted', text: '当前状态：连续跌停 · 100 天重组倒计时进行中' },
-        { type: 'warn', text: '真实死因：我司暗中向其前 20 大客户开放跨维零运费货运，抽干其现金流。' }
+        { type: 'info', text: '2026 年度清洁能源与环保合规摘要：' },
+        { type: 'ok', text: '  可再生能源供电覆盖率 : 100%（24/7 小时级绿电匹配）' },
+        { type: 'ok', text: '  集群综合年均 PUE     : 1.04（全闭环相变液冷）' },
+        { type: 'ok', text: '  数据中心淡水消耗 WUE : 0.00 L/kWh（零蒸发冷却）' },
+        { type: 'ok', text: '  北欧社区余热回收率   : 86%（覆盖 9.4 万户冬季供暖）' }
       );
-    } else if (normalized === 'papermoon') {
-      next.push(
-        { type: 'info', text: '异常集群：纸月科技（PaperMoon Tech）' },
-        { type: 'muted', text: '轨迹追踪：地球废屋(西红柿炒鸡蛋) -> 月球(薯条快餐) -> 火星(面馆/苔藓) -> 金星(冷饮) -> 比邻星(热关东煮)' },
-        { type: 'warn', text: '警告：该实体正在冷漠利己社会模型中引发不可预测的情感共振。' }
-      );
-    } else if (normalized === 'fold-00' || normalized === 'transit' || normalized === 'siphon') {
+    } else if (normalized === 'fold-00') {
       next.push(
         { type: 'danger', text: '>>> AUTH OVERRIDE ACCEPTED: TIER-4 // PROTOCOL: TRANSIT <<<' },
-        { type: 'danger', text: '正在剥离公开 AI 伪装层，接入多重宇宙资源虹吸总线...' }
+        { type: 'danger', text: '正在切换至内部离线通道...' }
       );
       setLogs(next);
       setCmd('');
       setTimeout(() => {
         onUnlockTransit();
-      }, 650);
+      }, 600);
       return;
     } else {
       next.push({
         type: 'muted',
-        text: `未知指令 "${value}"。输入 help 查看可用指令，或输入 FOLD-00 解锁隐藏控制台。`,
+        text: `未识别的命令 "${value}"。输入 help 查看支持的公开查询命令。`,
       });
     }
 
@@ -104,10 +97,10 @@ export default function TelemetryTerminal({ open, onClose, onUnlockTransit }) {
       <div className="terminal-modal" onClick={(e) => e.stopPropagation()}>
         <div className="terminal-header">
           <div className="terminal-title">
-            <Terminal size={15} />
-            <span>IE-CORE // 系统遥测与合规自检终端</span>
+            <Activity size={15} />
+            <span>Infinite Effect // 全球服务状态查询</span>
           </div>
-          <button className="icon-btn" onClick={onClose} aria-label="关闭终端">
+          <button className="icon-btn" onClick={onClose} aria-label="关闭窗口">
             <X size={16} />
           </button>
         </div>
@@ -121,14 +114,10 @@ export default function TelemetryTerminal({ open, onClose, onUnlockTransit }) {
         </div>
 
         <div className="terminal-quick-bar">
-          <span>快捷诊断：</span>
-          <button onClick={() => runCommand('energy')}>energy (能量审计)</button>
-          <button onClick={() => runCommand('spectrum')}>spectrum (光谱星际)</button>
-          <button onClick={() => runCommand('papermoon')}>papermoon (纸月科技)</button>
-          <button className="danger-chip" onClick={() => runCommand('FOLD-00')}>
-            <ShieldAlert size={13} />
-            FOLD-00 (切入里世界)
-          </button>
+          <span>快捷查询：</span>
+          <button onClick={() => runCommand('status')}>status (服务状态)</button>
+          <button onClick={() => runCommand('regions')}>regions (全球节点)</button>
+          <button onClick={() => runCommand('esg')}>esg (能源与环保)</button>
         </div>
 
         <form
@@ -144,10 +133,10 @@ export default function TelemetryTerminal({ open, onClose, onUnlockTransit }) {
             type="text"
             value={cmd}
             onChange={(e) => setCmd(e.target.value)}
-            placeholder="输入命令（如 help、energy、FOLD-00）后回车..."
+            placeholder="输入命令（如 status、regions、esg）后回车..."
           />
           <button type="submit" className="term-submit">
-            执行 <ArrowRight size={13} />
+            查询 <ArrowRight size={13} />
           </button>
         </form>
       </div>
