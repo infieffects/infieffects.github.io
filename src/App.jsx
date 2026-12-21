@@ -445,7 +445,12 @@ export default function App() {
                     >
                       <div className="news-date-col">
                         <span className="news-date">{item.date}</span>
-                        <span className="news-tag">{item.tag}</span>
+                        <span
+                          className={`news-tag ${item.tag === '回应与澄清' ? 'is-clarify' : ''}`}
+                        >
+                          {item.tag}
+                        </span>
+                        {item.docId && <span className="news-doc-id">{item.docId}</span>}
                       </div>
                       <div className="news-main-col">
                         <h3>{item.title}</h3>
@@ -898,7 +903,7 @@ export default function App() {
                 <span className="section-kicker">NEWSROOM</span>
                 <h1>公司动态与官方公告</h1>
                 <p className="module-lead">
-                  了解无限效应在通用人工智能产品发布、清洁能源微网建设、环保合规鉴证及行业生态合作方面的最新进展。
+                  了解无限效应在通用人工智能产品发布、清洁能源微网建设、环保合规鉴证、行业生态合作及对外界关切的官方回应与事实澄清。
                 </p>
               </div>
 
@@ -923,7 +928,12 @@ export default function App() {
                   >
                     <div className="news-date-col">
                       <span className="news-date">{item.date}</span>
-                      <span className="news-tag">{item.tag}</span>
+                      <span
+                        className={`news-tag ${item.tag === '回应与澄清' ? 'is-clarify' : ''}`}
+                      >
+                        {item.tag}
+                      </span>
+                      {item.docId && <span className="news-doc-id">{item.docId}</span>}
                     </div>
                     <div className="news-main-col">
                       <h3>{item.title}</h3>
@@ -1323,6 +1333,12 @@ export default function App() {
               </button>
             </div>
             <h2>{activeNews.title}</h2>
+            {(activeNews.docId || activeNews.issuer) && (
+              <div className="statement-meta-bar">
+                {activeNews.docId && <span>声明编号：{activeNews.docId}</span>}
+                {activeNews.issuer && <span>签发部门：{activeNews.issuer}</span>}
+              </div>
+            )}
             <div className="reader-sections">
               {activeNews.body.map((p, idx) => (
                 <p key={idx} className="news-para">
