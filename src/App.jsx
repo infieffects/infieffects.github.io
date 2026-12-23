@@ -1529,10 +1529,10 @@ export default function App() {
           <section className="section-block module-page">
             <div className="container">
               <div className="module-hero">
-                <span className="section-kicker">CAREERS · MULTIVERSE RESEARCH DIVISION</span>
-                <h1>探索多元宇宙的物理边界，与前沿科学家同行</h1>
+                <span className="section-kicker">CAREERS · FRONTIER PHYSICS &amp; COMPUTE</span>
+                <h1>探索计算、能源与基础物理的终极边界</h1>
                 <p className="module-lead">
-                  无限效应多元宇宙研究部面向全球招募量子多世界、高维宇宙学、真空场论与高维弦景观计算方向的科学家与工程师。公司提供充沛的科研算力支持、自由严谨的学术研究环境与长期基础科学资助。
+                  无限效应前沿研究院面向全球招募量子基础物理、高维场论、真空热力学与科学计算方向的科学家与工程师。公司提供充沛的科研算力支持、严谨自由的学术研究环境与长期基础科学资助。
                 </p>
               </div>
 
