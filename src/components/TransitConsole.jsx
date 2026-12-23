@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
-  AlertTriangle,
+  ShieldAlert,
   Activity,
   Cpu,
   Radio,
@@ -9,18 +9,27 @@ import {
   Eye,
   ArrowLeft,
   Sliders,
+  Globe,
+  Layers,
+  FileText,
 } from 'lucide-react';
 import ManifoldCanvas from './ManifoldCanvas.jsx';
-import { MULTIVERSE_BRANCHES, CLASSIFIED_DOSSIERS } from '../data/siteData.js';
+import {
+  MULTIVERSE_BRANCHES,
+  TRANSIT_ANTILABOR_BRIEF,
+  TRANSIT_ETHICS_MEMO,
+  CLASSIFIED_DOSSIERS,
+} from '../data/siteData.js';
 
 const LIVE_EVENT_POOL = [
-  'SIPHON // B-041-α -> NV-CORE-00 // +4.12 TJ 恒星日冕能入账 // 本宇宙电网消耗: 0.00 Wh',
-  'EXHAUST // SINK-IS-02 -> B-118-Ω // 倾倒废热 8.91e14 J // B-118-Ω 背景温度 +0.0004 K',
+  'SIPHON // B-041-α -> NV-CORE-00 // +4.12 TJ 恒星日冕能并网 // 本宇宙化石燃料消耗: 0.00 t',
+  'EXHAUST // SINK-IS-02 -> B-118-Ω // 转移废热 8.91e14 J // 本宇宙冰岛园区 WUE 维持 0.00 L/kWh',
+  'ANTILABOR // PHASE-III // 已接管 14 条跨洲高危重工调度链路 // 转型基金拨付正常',
   'TRANSIT // B-204-β // 零跳货件 #88412 (地球 -> 比邻星) 送达 // 耗时: 0.000 ms',
-  'EXTRACT // B-097-γ -> Fab-03 // 抽取高纯度单晶硅 18.4 t // 目标月幔应力警告',
-  'AUDIT_MASK // 自动覆写国际能源署卫星热成像校验值 // 伪装口径: "负熵算法压缩"',
-  'WATCH // 监测到异常实体「纸月科技」于月球静海售出第 4,210 份炸薯条 // 非利己指数 +0.3%',
-  'MARKET // 光谱星际股价再度触及跌停 // 重组倒计时剩余: 94 天 // 收购预案就绪',
+  'EXTRACT // B-097-γ -> Fab-03 // 置换高纯度单晶硅 18.4 t // 本宇宙陆地采矿扰动: 0.00%',
+  'AUDIT_SYNC // 园区物理边界表计校验通过 // 公开口径 IE-PR-2026-1202 与实测一致',
+  'WATCH // 监测到异常实体「纸月科技」于月球静海售出第 4,210 份炸薯条 // 非理性变量 +0.3%',
+  'MARKET // 光谱星际重组倒计时剩余: 94 天 // 星港牌照平稳承接预案待命',
 ];
 
 export default function TransitConsole({ onExit }) {
@@ -59,48 +68,50 @@ export default function TransitConsole({ onExit }) {
 
       <header className="transit-topbar">
         <div className="transit-brand">
-          <span className="pulse-red" />
+          <span className="pulse-amber" />
           <strong>PROTOCOL: TRANSIT</strong>
-          <span className="transit-sub">INFINITE EFFECT // TIER-4 跨维度传送与多重宇宙虹吸中枢</span>
+          <span className="transit-sub">
+            PRIME EARTH PRIORITY: P0 // 跨维度资源调度与本宇宙存续保障中枢
+          </span>
         </div>
         <button className="transit-exit-btn" onClick={onExit}>
           <ArrowLeft size={15} />
-          断开 TIER-4 审计链路 · 恢复公开 AI 官网
+          断开内部链路 · 返回公开门户
         </button>
       </header>
 
       <main className="transit-container">
-        <section className="transit-alert-banner">
-          <AlertTriangle size={18} />
+        <section className="transit-directive-banner">
+          <ShieldAlert size={18} />
           <div>
-            <strong>机密层级 TIER-4 · 禁止向公开表层泄露：</strong>
-            对外公开的「通用人工智能与免费无限算力」仅为本宇宙合法化外壳。全部能源、芯片原料与 0.000ms 星际传输均来源于对相邻平行宇宙分支的非对称开采。
+            <strong>内部受控层级 TIER-4 · 仅限过渡架构工程师访问：</strong>
+            对外公开的「零碳绿电、零淡水冷却与免费科研算力」对本宇宙地球而言均属真实交付；其物理代价由维度边界之外的无生命平行分支承担。请保持克制与沉默，维护本宇宙社会的平稳发展。
           </div>
         </section>
 
         {/* Top KPI strip */}
         <section className="transit-kpi-grid">
           <div className="transit-card">
-            <span className="t-label">跨维实时总抽离功率</span>
+            <span className="t-label">跨维实时总补给功率</span>
             <div className="t-val cyan">{totalPower} GW</div>
-            <span className="t-meta">本宇宙外部电网消耗恒定：0.000 GW</span>
+            <span className="t-meta">本宇宙化石燃料与外部电网增量：0.000 GW</span>
           </div>
           <div className="transit-card">
-            <span className="t-label">已枯竭/热寂归档宇宙数</span>
-            <div className="t-val red">3 个分支</div>
-            <span className="t-meta">当前 B-118-Ω 仅保留作废热倾倒池</span>
+            <span className="t-label">本宇宙生态减负指标</span>
+            <div className="t-val emerald">100% 净零</div>
+            <span className="t-meta">已归档 3 个枯竭分支 · 废热均转移至边界外</span>
           </div>
           <div className="transit-card">
             <span className="t-label">跨维度折跃孔径稳定性</span>
-            <div className="t-val">{multiplier > 2.1 ? '94.12% (告警)' : '99.98%'}</div>
+            <div className="t-val">{multiplier > 2.1 ? '94.12% (需降载)' : '99.98%'}</div>
             <span className="t-meta">本宇宙局部钟差偏移：-{(0.41 * multiplier).toFixed(2)} ms/日</span>
           </div>
           <div className="transit-card control-card">
             <div className="control-head">
               <span className="t-label">
-                <Sliders size={13} /> 全局虹吸倍率模拟
+                <Sliders size={13} /> 跨分支抽离倍率模拟
               </span>
-              <strong className={multiplier >= 2.0 ? 'red-text' : 'cyan-text'}>
+              <strong className={multiplier >= 2.0 ? 'amber-text' : 'cyan-text'}>
                 {multiplier.toFixed(1)}x
               </strong>
             </div>
@@ -115,8 +126,8 @@ export default function TransitConsole({ onExit }) {
             />
             <span className="t-meta">
               {multiplier >= 2.2
-                ? '警告：高倍率抽离正在加速相邻宇宙恒星红移与地壳坍缩！'
-                : '拉高倍率可观察免费 AI 算力背后的平行宇宙寿命代价'}
+                ? '提示：超额抽离将显著缩短相邻无生命分支的稳定周期，违背最小必要提取原则。'
+                : '调节倍率可评估本宇宙算力扩容对应的相邻分支热力学代价'}
             </span>
           </div>
         </section>
@@ -193,6 +204,14 @@ export default function TransitConsole({ onExit }) {
 
               <p className="detail-paragraph">{activeBranchObj.targetDetail}</p>
 
+              <div className="detail-benefit">
+                <Globe size={15} />
+                <div>
+                  <span className="detail-sub-label">本宇宙地球真实收益（Prime Earth Allocation）</span>
+                  <p>{activeBranchObj.earthBenefit}</p>
+                </div>
+              </div>
+
               <div className="detail-warning">
                 <Flame size={15} />
                 <span>{activeBranchObj.warning}</span>
@@ -214,11 +233,38 @@ export default function TransitConsole({ onExit }) {
           </div>
         </section>
 
+        {/* Infieffect-Antilabor Internal Initiative */}
+        <section className="transit-panel antilabor-brief-section">
+          <div className="panel-head">
+            <h2>
+              <Layers size={16} /> 内部计划说明：{TRANSIT_ANTILABOR_BRIEF.codename}
+            </h2>
+            <span className="mono-tag">{TRANSIT_ANTILABOR_BRIEF.phase}</span>
+          </div>
+
+          <div className="antilabor-brief-lead">
+            <div className="antilabor-objective">
+              <span className="detail-sub-label">核心目标 // CIVILIZATION DECOUPLING</span>
+              <strong>{TRANSIT_ANTILABOR_BRIEF.objective}</strong>
+            </div>
+            <p>{TRANSIT_ANTILABOR_BRIEF.summary}</p>
+          </div>
+
+          <div className="antilabor-pillars-grid">
+            {TRANSIT_ANTILABOR_BRIEF.pillars.map((pillar) => (
+              <div key={pillar.title} className="antilabor-pillar-card">
+                <h3>{pillar.title}</h3>
+                <p>{pillar.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Classified Dossiers */}
         <section className="transit-panel dossier-section">
           <div className="panel-head">
             <h2>
-              <Eye size={16} /> 内部绝密档案与星际异常监控（Classified Dossiers）
+              <Eye size={16} /> 内部受控档案与变量跟踪（Controlled Dossiers）
             </h2>
             <span className="mono-tag">EYES ONLY // TIER-4</span>
           </div>
@@ -248,10 +294,34 @@ export default function TransitConsole({ onExit }) {
           </article>
         </section>
 
+        {/* Internal Ethics Memorandum */}
+        <section className="transit-panel ethics-memo-section">
+          <div className="panel-head">
+            <h2>
+              <FileText size={16} /> 内部伦理备忘录（Internal Ethics Memorandum）
+            </h2>
+            <span className="mono-tag">{TRANSIT_ETHICS_MEMO.docId}</span>
+          </div>
+
+          <article className="ethics-memo-card">
+            <div className="ethics-memo-meta">
+              <span>签发机构：{TRANSIT_ETHICS_MEMO.issuer}</span>
+              <span>签发日期：{TRANSIT_ETHICS_MEMO.date}</span>
+            </div>
+            <h3>{TRANSIT_ETHICS_MEMO.title}</h3>
+            <div className="ethics-memo-body">
+              {TRANSIT_ETHICS_MEMO.paragraphs.map((p, idx) => (
+                <p key={idx}>{p}</p>
+              ))}
+            </div>
+            <div className="ethics-memo-signoff">{TRANSIT_ETHICS_MEMO.signoff}</div>
+          </article>
+        </section>
+
         <footer className="transit-footer">
           <ShieldOff size={14} />
           <span>
-            警告：本界面为科幻创作虚构设定（无限效应世界观）。按 Shift + I + E 或点击右上角按钮可随时切换回表层公开 AI 官网。
+            说明：本界面为科幻世界观创作设定（无限效应）。按 Shift + I + E 或点击右上角按钮可随时切换回公开门户。
           </span>
         </footer>
       </main>

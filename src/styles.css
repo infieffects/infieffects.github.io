@@ -1846,6 +1846,14 @@ button {
   box-shadow: 0 0 12px #f43f5e;
 }
 
+.pulse-amber {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+}
+
 .transit-sub {
   font-size: 11.5px;
   color: #64748b;
@@ -1879,23 +1887,29 @@ button {
   gap: 22px;
 }
 
-.transit-alert-banner {
+.transit-alert-banner,
+.transit-directive-banner {
   display: flex;
   align-items: flex-start;
   gap: 12px;
   padding: 14px 18px;
   border-radius: 10px;
-  background: rgba(244, 63, 94, 0.12);
-  border: 1px solid rgba(244, 63, 94, 0.38);
-  color: #fecdd3;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #cbd5e1;
   font-size: 13.5px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
-.transit-alert-banner svg {
+.transit-alert-banner svg,
+.transit-directive-banner svg {
   flex-shrink: 0;
-  color: #fb7185;
+  color: #38bdf8;
   margin-top: 2px;
+}
+
+.transit-directive-banner strong {
+  color: #f8fafc;
 }
 
 .transit-kpi-grid {
@@ -1928,7 +1942,9 @@ button {
 }
 
 .t-val.cyan, .cyan-text { color: #38bdf8; }
+.t-val.emerald { color: #34d399; }
 .t-val.red, .red-text { color: #fb7185; }
+.amber-text { color: #fbbf24; }
 
 .t-meta {
   display: block;
@@ -2098,17 +2114,159 @@ button {
   margin-bottom: 14px;
 }
 
+.detail-benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.26);
+  color: #d1fae5;
+  margin-bottom: 12px;
+}
+
+.detail-benefit svg {
+  flex-shrink: 0;
+  color: #34d399;
+  margin-top: 2px;
+}
+
+.detail-sub-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #6ee7b7;
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+
+.detail-benefit p {
+  font-size: 12.8px;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+
 .detail-warning {
   display: flex;
   align-items: flex-start;
   gap: 8px;
   padding: 11px 13px;
   border-radius: 8px;
-  background: rgba(244, 63, 94, 0.14);
-  border: 1px solid rgba(244, 63, 94, 0.35);
-  color: #fda4af;
+  background: rgba(251, 191, 36, 0.09);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  color: #fde68a;
   font-size: 12.5px;
   line-height: 1.55;
+}
+
+.detail-warning svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.antilabor-brief-lead {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.antilabor-objective {
+  margin-bottom: 10px;
+}
+
+.antilabor-objective .detail-sub-label {
+  color: #7dd3fc;
+}
+
+.antilabor-objective strong {
+  font-size: 16px;
+  color: #f8fafc;
+  line-height: 1.45;
+}
+
+.antilabor-brief-lead p {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #cbd5e1;
+}
+
+.antilabor-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.antilabor-pillar-card {
+  background: rgba(6, 9, 17, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.antilabor-pillar-card h3 {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  color: #e2e8f0;
+  margin-bottom: 8px;
+}
+
+.antilabor-pillar-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #94a3b8;
+}
+
+.ethics-memo-card {
+  background: rgba(6, 9, 17, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-left: 3px solid #38bdf8;
+  border-radius: 10px;
+  padding: 24px 28px;
+}
+
+.ethics-memo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #64748b;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.ethics-memo-card h3 {
+  font-size: 18.5px;
+  color: #f8fafc;
+  margin-bottom: 16px;
+  line-height: 1.45;
+}
+
+.ethics-memo-body p {
+  font-size: 14px;
+  line-height: 1.85;
+  color: #cbd5e1;
+  margin-bottom: 13px;
+}
+
+.ethics-memo-body p:first-child {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.ethics-memo-signoff {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.2);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #7dd3fc;
+  text-align: right;
 }
 
 .stream-box {
@@ -2164,15 +2322,15 @@ button {
 }
 
 .dossier-tab.active {
-  border-color: #fb7185;
-  background: rgba(244, 63, 94, 0.12);
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
   color: #fff;
 }
 
 .d-code {
   font-family: var(--mono);
   font-size: 11px;
-  color: #fb7185;
+  color: #7dd3fc;
 }
 
 .d-title {
@@ -2767,6 +2925,7 @@ button {
   .tiers-grid,
   .demo-metrics-grid,
   .transit-kpi-grid,
+  .antilabor-pillars-grid,
   .dossier-tabs {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2829,6 +2988,7 @@ button {
   .compare-grid,
   .node-kpi-row,
   .transit-kpi-grid,
+  .antilabor-pillars-grid,
   .dossier-tabs,
   .footer-cols {
     grid-template-columns: 1fr;
