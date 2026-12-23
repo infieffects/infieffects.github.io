@@ -404,6 +404,21 @@ export default function App() {
               </div>
             </section>
 
+            {/* Operating Principle Band */}
+            <section className="section-block principle-section">
+              <div className="container">
+                <div className="principle-band">
+                  <div className="principle-band-head">
+                    <span className="section-kicker">OPERATING PRINCIPLE · 做事法则</span>
+                    <h2>无限效应以「不作错」为我们的做事法则。</h2>
+                  </div>
+                  <p className="principle-band-body">
+                    对基础科学、能源调度与公共基础设施而言，善意无法替代精度。我们所能给予世界最大的诚意，就是把每一件事做对。
+                  </p>
+                </div>
+              </div>
+            </section>
+
             {/* Core Business Modules Overview */}
             <section className="section-block">
               <div className="container">
@@ -1473,6 +1488,14 @@ export default function App() {
                   </p>
                 </div>
 
+                <div className="charter-preface">
+                  <span className="mono-kicker">GOVERNANCE CHARTER PREFACE · 治理宪章序言</span>
+                  <h3>无限效应以「不作错」为我们的做事法则。</h3>
+                  <p>
+                    立场会随周期偏移，修辞会随规模褪色，唯独经过验证的物理事实与零偏差的交付不会。在无限效应，我们不依赖宽泛的价值承诺自证清白，只用可核验的工程结果对社会负责。
+                  </p>
+                </div>
+
                 <div className="esg-pillars-grid">
                   {COMPLIANCE_PRINCIPLES.map((item) => (
                     <article key={item.code} className="esg-pillar-card">
@@ -1592,7 +1615,7 @@ export default function App() {
               </div>
             </button>
             <p className="footer-tagline">
-              以可扩展智能与清洁能源，构建可持续的未来基础设施。上海 · 新加坡 · 旧金山 · 雷克雅未克 · 日内瓦。
+              无限效应以「不作错」为我们的做事法则。以可扩展智能与清洁能源，构建可持续的未来基础设施。上海 · 新加坡 · 旧金山 · 雷克雅未克 · 日内瓦。
             </p>
             <p className="fiction-disclaimer">
               声明：本网站为虚构概念站点，所展示的企业名称、产品数据与报告均属创意设计演示，请勿当真。
