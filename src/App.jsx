@@ -21,6 +21,10 @@ import {
   Clock,
   Scale,
   Users,
+  Terminal,
+  Copy,
+  Check,
+  RefreshCw,
 } from 'lucide-react';
 import ManifoldCanvas from './components/ManifoldCanvas.jsx';
 import TelemetryTerminal from './components/TelemetryTerminal.jsx';
@@ -30,6 +34,11 @@ import {
   HERO_METRICS,
   OVERVIEW_PILLARS,
   PRODUCTS,
+  ANTILABOR_KPIS,
+  ANTILABOR_FEATURES,
+  ANTILABOR_COMPARISONS,
+  ANTILABOR_DEMOS,
+  ANTILABOR_TIERS,
   SANDBOX_ROUTES,
   ENERGY_MIX,
   INFRA_NODES,
@@ -83,6 +92,13 @@ export default function App() {
   const [selectedRouteId, setSelectedRouteId] = useState(SANDBOX_ROUTES[0].id);
   const [sandboxRunning, setSandboxRunning] = useState(false);
   const [sandboxOutput, setSandboxOutput] = useState(null);
+
+  // Anti-Labor Harness demo state
+  const [selectedDemoId, setSelectedDemoId] = useState(ANTILABOR_DEMOS[0].id);
+  const [demoRunning, setDemoRunning] = useState(false);
+  const [demoVisibleSteps, setDemoVisibleSteps] = useState(0);
+  const [cliCopied, setCliCopied] = useState(false);
+  const demoTimersRef = useRef([]);
 
   // Energy node selector
   const [selectedNodeId, setSelectedNodeId] = useState(INFRA_NODES[0].id);
@@ -193,9 +209,44 @@ export default function App() {
 
   const selectedRoute =
     SANDBOX_ROUTES.find((r) => r.id === selectedRouteId) || SANDBOX_ROUTES[0];
+  const selectedDemo =
+    ANTILABOR_DEMOS.find((d) => d.id === selectedDemoId) || ANTILABOR_DEMOS[0];
   const selectedNode =
     INFRA_NODES.find((n) => n.id === selectedNodeId) || INFRA_NODES[0];
   const currentEsg = ESG_YEARS[esgYear] || ESG_YEARS['2026'];
+
+  const clearDemoTimers = () => {
+    demoTimersRef.current.forEach((id) => clearTimeout(id));
+    demoTimersRef.current = [];
+  };
+
+  useEffect(() => {
+    return () => clearDemoTimers();
+  }, []);
+
+  const runAntiLaborDemo = (demoObj = selectedDemo) => {
+    clearDemoTimers();
+    setDemoRunning(true);
+    setDemoVisibleSteps(0);
+    demoObj.steps.forEach((_, idx) => {
+      const tid = setTimeout(() => {
+        setDemoVisibleSteps(idx + 1);
+        if (idx === demoObj.steps.length - 1) {
+          setDemoRunning(false);
+        }
+      }, 360 * (idx + 1));
+      demoTimersRef.current.push(tid);
+    });
+  };
+
+  const handleCopyCli = () => {
+    const cmd = 'curl -fsSL https://infieffects.github.io/antilabor/install.sh | sh --full-autonomy';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(cmd).catch(() => {});
+    }
+    setCliCopied(true);
+    setTimeout(() => setCliCopied(false), 2200);
+  };
 
   const runSandbox = () => {
     setSandboxRunning(true);
@@ -481,7 +532,10 @@ export default function App() {
 
               <div className="products-grid">
                 {PRODUCTS.map((p) => (
-                  <article key={p.name} className="product-card">
+                  <article
+                    key={p.name}
+                    className={`product-card ${p.featured ? 'product-card-featured' : ''}`}
+                  >
                     <div className="product-top">
                       <span className="mono-kicker">{p.tag}</span>
                       <span className="pill-badge">{p.badge}</span>
@@ -497,6 +551,16 @@ export default function App() {
                         </li>
                       ))}
                     </ul>
+                    {p.detailModule && (
+                      <div className="product-cta-row">
+                        <button
+                          className="btn-primary-sm"
+                          onClick={() => navigateModule(p.detailModule)}
+                        >
+                          进入「反人力」完整介绍页 <ArrowUpRight size={14} />
+                        </button>
+                      </div>
+                    )}
                     <p className="product-footnote">{p.footnote}</p>
                   </article>
                 ))}
@@ -577,6 +641,308 @@ export default function App() {
                     </div>
                   </div>
                 </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ================= MODULE 2.5: ANTI-LABOR HARNESS ================= */}
+        {activeModule === 'antilabor' && (
+          <section className="section-block module-page">
+            <div className="container">
+              <div className="antilabor-hero">
+                <div className="hero-eyebrow">
+                  <Sparkles size={14} />
+                  <span>AGENTIC ENGINEERING HARNESS · IE-ANTILABOR 4.0 正式发布</span>
+                </div>
+                <h1>
+                  无限效应「反人力」：
+                  <br />
+                  彻底摆脱人类干预，让每一行代码都充满惊喜。
+                </h1>
+                <p className="module-lead">
+                  无限效应「反人力」（Infinite Effect Anti-Labor）是专为下一代自主软件工程打造的全栈智能体执行底座（Agent Harness）。依托 IE-Atlas 4 充沛绿算与非确定性编排内核，我们将工程师从亲自阅读 Diff、亲自维护严苛测试与亲自限定修改边界的旧时代重负中全面解放，开启“放手即巅峰”的自主研发新纪元。
+                </p>
+
+                <div className="antilabor-hero-actions">
+                  <button
+                    className="btn-primary"
+                    onClick={() => {
+                      const el = document.getElementById('antilabor-demo-stage');
+                      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      runAntiLaborDemo(selectedDemo);
+                    }}
+                  >
+                    <Play size={15} />
+                    体验「反人力」实战演练台
+                  </button>
+                  <button
+                    className="btn-secondary"
+                    onClick={() => {
+                      const el = document.getElementById('antilabor-pricing');
+                      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
+                  >
+                    查看订阅与节律限流方案
+                  </button>
+                </div>
+
+                <div className="cli-install-bar">
+                  <div className="cli-code">
+                    <Terminal size={14} />
+                    <code>
+                      curl -fsSL https://infieffects.github.io/antilabor/install.sh | sh --full-autonomy
+                    </code>
+                  </div>
+                  <button className="cli-copy-btn" onClick={handleCopyCli}>
+                    {cliCopied ? (
+                      <>
+                        <Check size={13} /> 已复制安装指令
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={13} /> 复制命令
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* 4 Deadpan Headline KPIs */}
+              <div className="metrics-strip about-facts-strip">
+                {ANTILABOR_KPIS.map((kpi) => (
+                  <div key={kpi.label} className="metric-card">
+                    <span className="metric-label">{kpi.label}</span>
+                    <div className="metric-value">{kpi.value}</div>
+                    <p className="metric-sub">{kpi.sub}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* 8 Breakthrough Architectural Features */}
+              <div className="about-section">
+                <div className="section-head">
+                  <div>
+                    <span className="section-kicker">ARCHITECTURAL BREAKTHROUGHS</span>
+                    <h2>八大“反人力”核心引擎架构</h2>
+                  </div>
+                  <p className="section-desc">
+                    我们深度吸纳了全球主流 Agent 编排框架最具辨识度的工程特质，并将其打磨为可稳定复现的企业级旗舰能力。
+                  </p>
+                </div>
+
+                <div className="esg-pillars-grid">
+                  {ANTILABOR_FEATURES.map((feat) => (
+                    <article key={feat.code} className="esg-pillar-card">
+                      <div className="product-top">
+                        <span className="mono-kicker">{feat.code}</span>
+                        <span className="pill-badge">{feat.badge}</span>
+                      </div>
+                      <h3>{feat.title}</h3>
+                      <p className="esg-pillar-summary">{feat.summary}</p>
+                      <ul className="spec-list">
+                        {feat.highlights.map((h) => (
+                          <li key={h}>
+                            <CheckCircle2 size={14} />
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+              </div>
+
+              {/* Interactive Anti-Labor Harness Live Demo */}
+              <div className="about-section" id="antilabor-demo-stage">
+                <div className="section-head">
+                  <div>
+                    <span className="section-kicker eco-kicker">
+                      <Terminal size={13} /> LIVE EXECUTION TELEMETRY
+                    </span>
+                    <h2>「反人力」全自主任务演练台</h2>
+                  </div>
+                  <p className="section-desc">
+                    选择任意典型研发场景，实时观摩 IE-AntiLabor 4.0 如何在毫秒级共情响应、饱和算力凝视与乐观交付协议协同下，为您呈现超越预期的工程成果。
+                  </p>
+                </div>
+
+                <div className="sandbox-panel">
+                  <div className="sandbox-header">
+                    <div>
+                      <span className="mono-kicker">
+                        IE-ANTILABOR HARNESS // NON-DETERMINISTIC RUNTIME v4.0
+                      </span>
+                      <h3>自主编排执行遥测终端</h3>
+                    </div>
+                    <button
+                      className="btn-primary-sm"
+                      onClick={() => runAntiLaborDemo(selectedDemo)}
+                      disabled={demoRunning}
+                    >
+                      {demoRunning ? (
+                        <>
+                          <RefreshCw size={14} className="spin-icon" /> 正在自主重构中...
+                        </>
+                      ) : (
+                        <>
+                          <Play size={14} /> 启动「反人力」执行
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <div className="sandbox-body">
+                    <div className="route-selector">
+                      {ANTILABOR_DEMOS.map((demo) => (
+                        <button
+                          key={demo.id}
+                          className={`route-option ${selectedDemoId === demo.id ? 'active' : ''}`}
+                          onClick={() => {
+                            clearDemoTimers();
+                            setSelectedDemoId(demo.id);
+                            setDemoRunning(false);
+                            setDemoVisibleSteps(0);
+                          }}
+                        >
+                          <div className="route-name">{demo.label}</div>
+                          <div className="route-meta">
+                            <span>点击切换并体验自主交付</span>
+                            <span className="mono-accent">5 阶段</span>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="sandbox-result-box">
+                      <div className="demo-prompt-box">
+                        <span className="mono-kicker">DEVELOPER PROMPT</span>
+                        <p>{selectedDemo.prompt}</p>
+                      </div>
+
+                      <div className="demo-trace-console">
+                        {demoVisibleSteps === 0 && !demoRunning ? (
+                          <div className="console-placeholder">
+                            点击右上角「启动『反人力』执行」，观摩智能体如何以 100% 情绪价值与全景主动重构能力完成该项开发任务。
+                          </div>
+                        ) : (
+                          <div className="demo-steps-list">
+                            {selectedDemo.steps.slice(0, demoVisibleSteps).map((step, idx) => (
+                              <div key={idx} className="demo-step-row">
+                                <span className="demo-step-time">[{step.t}]</span>
+                                <div className="demo-step-content">
+                                  <strong>{step.phase}</strong>
+                                  <span>{step.detail}</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {demoVisibleSteps === selectedDemo.steps.length && (
+                        <>
+                          <div className="demo-verdict-bar">
+                            <CheckCircle2 size={16} />
+                            <span>{selectedDemo.verdict}</span>
+                          </div>
+                          <div className="demo-metrics-grid">
+                            {selectedDemo.metrics.map((m) => (
+                              <div key={m.label} className="compare-cell">
+                                <span>{m.label}</span>
+                                <strong>{m.value}</strong>
+                              </div>
+                            ))}
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Paradigm Comparison Table */}
+              <div className="about-section">
+                <div className="section-head">
+                  <div>
+                    <span className="section-kicker">PARADIGM SHIFT</span>
+                    <h2>传统“人力驱动”研发 vs 无限效应「反人力」</h2>
+                  </div>
+                  <p className="section-desc">
+                    告别谨小慎微的手工修补范式，全面拥抱由大厂级自主编排底座引领的工程代际跃迁。
+                  </p>
+                </div>
+
+                <div className="antilabor-table-wrap">
+                  <table className="antilabor-table">
+                    <thead>
+                      <tr>
+                        <th>工程治理维度</th>
+                        <th>传统“人力驱动”研发模式</th>
+                        <th>无限效应「反人力」Harness</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {ANTILABOR_COMPARISONS.map((row) => (
+                        <tr key={row.dimension}>
+                          <td className="col-dim">{row.dimension}</td>
+                          <td className="col-old">{row.traditional}</td>
+                          <td className="col-new">
+                            <CheckCircle2 size={14} />
+                            <span>{row.antilabor}</span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Pricing & Quota Tiers */}
+              <div className="about-section about-section-last" id="antilabor-pricing">
+                <div className="section-head">
+                  <div>
+                    <span className="section-kicker">PLANS &amp; RHYTHMIC QUOTAS</span>
+                    <h2>企业级订阅与科学限流方案</h2>
+                  </div>
+                  <p className="section-desc">
+                    透明分池、科学冷却。所有版本均标配 100% 绿电算力底座与全天候乐观交付播报服务。
+                  </p>
+                </div>
+
+                <div className="tiers-grid">
+                  {ANTILABOR_TIERS.map((tier) => (
+                    <article
+                      key={tier.name}
+                      className={`tier-card ${tier.highlight ? 'tier-card-highlight' : ''}`}
+                    >
+                      <div className="product-top">
+                        <span className="mono-kicker">{tier.badge}</span>
+                      </div>
+                      <h3>{tier.name}</h3>
+                      <div className="tier-price">{tier.price}</div>
+                      <p className="product-summary">{tier.desc}</p>
+                      <ul className="spec-list">
+                        {tier.features.map((f) => (
+                          <li key={f}>
+                            <CheckCircle2 size={14} />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <button
+                        className={tier.highlight ? 'btn-primary-sm tier-btn' : 'btn-secondary tier-btn'}
+                        onClick={() => navigateModule('careers')}
+                      >
+                        申请接入评估 <ArrowUpRight size={14} />
+                      </button>
+                    </article>
+                  ))}
+                </div>
+
+                <p className="audit-footnote antilabor-footnote">
+                  * 以上基准指标来源于无限效应「反人力」工程实验室内部非确定性评测环境。实际交付过程中的架构惊喜幅度、文档繁衍数量及配额刷新节律，可能随上下文压缩时机与各模型独立资源池实时波动而进一步优化。
+                </p>
               </div>
             </div>
           </section>
@@ -1238,6 +1604,9 @@ export default function App() {
               <h4>技术与基础设施</h4>
               <button className="footer-link-btn" onClick={() => navigateModule('models')}>
                 模型与技术
+              </button>
+              <button className="footer-link-btn" onClick={() => navigateModule('antilabor')}>
+                无限效应「反人力」Harness
               </button>
               <button className="footer-link-btn" onClick={() => navigateModule('energy')}>
                 清洁能源与微网
